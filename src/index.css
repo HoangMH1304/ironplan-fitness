@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #0A0A0D;
+  --bg-card: #141418;
+  --bg-elevated: #1C1C22;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text-primary: #F5F5F7;
+  --text-secondary: #9A9AA6;
+  --text-muted: #646470;
+
+  /* Default Accent: Electric Lime */
+  --accent: #CCFF00;
+  --accent-soft: rgba(204, 255, 0, 0.14);
+  --accent-border: rgba(204, 255, 0, 0.35);
+  --accent-foreground: #0A0A0D;
+  --accent-glow: rgba(204, 255, 0, 0.25);
+}
+
+[data-accent="orange"] {
+  --accent: #FF5F1F;
+  --accent-soft: rgba(255, 95, 31, 0.16);
+  --accent-border: rgba(255, 95, 31, 0.38);
+  --accent-foreground: #FFFFFF;
+  --accent-glow: rgba(255, 95, 31, 0.28);
+}
+
+[data-accent="blue"] {
+  --accent: #3B82F6;
+  --accent-soft: rgba(59, 130, 246, 0.16);
+  --accent-border: rgba(59, 130, 246, 0.38);
+  --accent-foreground: #FFFFFF;
+  --accent-glow: rgba(59, 130, 246, 0.28);
+}
+
+html,
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  touch-action: manipulation;
+}
+
+.font-display {
+  font-family: 'Barlow Condensed', 'Inter', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* iOS Safe Area Utilities */
+.pt-safe {
+  padding-top: max(12px, env(safe-area-inset-top));
+}
+
+.pb-safe {
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+.pb-nav-safe {
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+}
+
+/* Hide scrollbars cleanly for horizontal pill strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle glass card */
+.glass-nav {
+  background: rgba(14, 14, 18, 0.84);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.card-surface {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.card-elevated {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
