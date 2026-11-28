@@ -94,9 +94,9 @@ export function ActiveWorkoutView() {
   };
 
   return (
-    <div className="absolute inset-0 z-50 bg-[var(--bg-primary)] flex flex-col overflow-hidden">
+    <div className="fixed sm:absolute inset-0 z-50 bg-[var(--bg-primary)] flex flex-col overflow-hidden">
       {/* Sticky Command Center Header */}
-      <header className="pt-safe px-4 pb-3 glass-nav border-b border-white/10 space-y-2.5 shrink-0">
+      <header className="pt-safe px-4 pb-3 bg-[#0A0A0D] border-b border-white/10 space-y-2.5 shrink-0">
         <div className="flex items-center justify-between gap-2">
           <button
             type="button"

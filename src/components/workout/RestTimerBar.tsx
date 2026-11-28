@@ -60,7 +60,7 @@ export function RestTimerBar() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 90, opacity: 0 }}
           transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-          className="absolute bottom-3 inset-x-3 z-40 pb-safe"
+          className="fixed sm:absolute bottom-3 inset-x-3 z-50 pb-safe"
         >
           {restTimer.finishedFlash ? (
             <div

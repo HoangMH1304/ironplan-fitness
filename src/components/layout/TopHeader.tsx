@@ -21,14 +21,13 @@ export function TopHeader() {
   const goalMeta = TRAINING_GOALS[trainingGoal];
 
   return (
-    <header className="sticky top-0 z-30 pt-safe px-4 pb-2.5 glass-nav border-b border-white/[0.06] flex items-center justify-between">
+    <header className="shrink-0 z-30 pt-safe px-4 pb-3 bg-[#0A0A0D] border-b border-white/[0.08] flex items-center justify-between">
       <div className="flex items-center gap-2.5">
         <div
           className="w-8 h-8 rounded-xl flex items-center justify-center font-display font-extrabold text-sm tracking-tight"
           style={{
             backgroundColor: 'var(--accent)',
             color: 'var(--accent-foreground)',
-            boxShadow: '0 0 18px var(--accent-glow)',
           }}
         >
           IP
@@ -50,7 +49,7 @@ export function TopHeader() {
           onClick={() => setActiveTab('progress')}
           aria-label="Tài khoản & Đồng bộ"
           title={user ? `Đã đồng bộ: ${user.email}` : 'Đăng nhập Google & Đồng bộ'}
-          className="flex items-center gap-1.5 px-2 py-1.5 rounded-full bg-[#1C1C22] border border-white/10 active:scale-95 transition-transform"
+          className="flex items-center justify-center w-8 h-8 rounded-full bg-[#1C1C22] border border-white/10 active:scale-95 transition-transform overflow-hidden"
         >
           {syncing ? (
             <RefreshCw
@@ -62,7 +61,7 @@ export function TopHeader() {
               src={user.photoURL}
               alt={user.displayName}
               referrerPolicy="no-referrer"
-              className="w-4 h-4 rounded-full"
+              className="w-full h-full object-cover"
             />
           ) : (
             <Cloud
@@ -78,7 +77,7 @@ export function TopHeader() {
           onClick={cycleAccent}
           aria-label="Đổi màu nhấn"
           title="Bấm để đổi màu Accent"
-          className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#1C1C22] border border-white/10 active:scale-95 transition-transform"
+          className="flex items-center gap-1.5 px-2.5 h-8 rounded-full bg-[#1C1C22] border border-white/10 active:scale-95 transition-transform"
         >
           <span
             className="w-2.5 h-2.5 rounded-full"

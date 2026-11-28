@@ -56,12 +56,12 @@ export function AppShell({ children }: AppShellProps) {
         </span>
       </div>
 
-      {/* Main Mobile Container */}
-      <div className="relative w-full min-h-dvh sm:min-h-[844px] sm:h-[844px] sm:max-w-[430px] bg-[var(--bg-primary)] sm:rounded-[40px] sm:border sm:border-white/12 sm:shadow-[0_24px_90px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden">
+      {/* Main Mobile Container: Locked to exact viewport height on iPhone so BottomNav never scrolls away */}
+      <div className="relative w-full h-dvh max-h-dvh sm:h-[844px] sm:max-h-[844px] sm:max-w-[430px] bg-[var(--bg-primary)] sm:rounded-[40px] sm:border sm:border-white/12 sm:shadow-[0_24px_90px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden">
         <TopHeader />
 
         {isOffline && (
-          <div className="mx-4 mt-2 px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center gap-2 text-[11px] text-amber-200">
+          <div className="shrink-0 mx-4 mt-2 px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center gap-2 text-[11px] text-amber-200">
             <WifiOff className="w-3.5 h-3.5 shrink-0" />
             <span>Chế độ Offline — dữ liệu đang lưu trên máy, sẽ tự đồng bộ khi có mạng.</span>
           </div>
@@ -70,8 +70,8 @@ export function AppShell({ children }: AppShellProps) {
         <IosInstallBanner />
 
         <main
-          className={`flex-1 overflow-y-auto no-scrollbar px-4 pt-2 ${
-            activeWorkout && isMinimized ? 'pb-36' : 'pb-nav-safe'
+          className={`flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 pt-2 ${
+            activeWorkout && isMinimized ? 'pb-40' : 'pb-nav-safe'
           }`}
         >
           {children}
@@ -82,7 +82,7 @@ export function AppShell({ children }: AppShellProps) {
           <button
             type="button"
             onClick={() => setMinimized(false)}
-            className="absolute bottom-[74px] inset-x-3 z-30 p-3 rounded-2xl flex items-center justify-between gap-2 shadow-xl active:scale-[0.98] transition-transform"
+            className="fixed sm:absolute bottom-[calc(76px+env(safe-area-inset-bottom,0px))] sm:bottom-[76px] inset-x-3 z-30 p-3 rounded-2xl flex items-center justify-between gap-2 shadow-xl active:scale-[0.98] transition-transform"
             style={{
               backgroundColor: 'var(--accent)',
               color: 'var(--accent-foreground)',

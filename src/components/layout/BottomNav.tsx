@@ -17,7 +17,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Điều hướng chính"
-      className="absolute bottom-0 inset-x-0 z-40 glass-nav border-t border-white/[0.08] pb-safe pt-2 px-3"
+      className="fixed sm:absolute bottom-0 inset-x-0 z-40 glass-nav border-t border-white/[0.08] pb-safe pt-2 px-3"
     >
       <div className="grid grid-cols-4 gap-1">
         {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
