@@ -55,14 +55,26 @@ html,
 body,
 #root {
   height: 100%;
+  width: 100%;
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
-  overscroll-behavior-y: none;
+  overscroll-behavior: none;
   -webkit-tap-highlight-color: transparent;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   touch-action: manipulation;
+}
+
+/* Lock outer document on mobile/iOS PWA so body never scrolls and BottomNav never floats up */
+@media (max-width: 639px) {
+  html,
+  body,
+  #root {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+  }
 }
 
 .font-display {
@@ -74,17 +86,18 @@ body,
   font-variant-numeric: tabular-nums;
 }
 
-/* iOS Safe Area Utilities — always add breathing room below notch / Dynamic Island */
+/* iOS Safe Area Utilities */
 .pt-safe {
   padding-top: calc(env(safe-area-inset-top, 0px) + 14px);
 }
 
 .pb-safe {
-  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+  padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
 }
 
-.pb-nav-safe {
-  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+/* Snug native iOS tab bar bottom clearance right above Home Indicator */
+.pb-nav-bar {
+  padding-bottom: max(10px, calc(env(safe-area-inset-bottom, 0px) - 10px));
 }
 
 /* Hide scrollbars cleanly for horizontal pill strips */

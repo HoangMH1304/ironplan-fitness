@@ -120,12 +120,12 @@ export function TodayView() {
     <div className="space-y-4 py-2">
       {/* 1. Training Goal Selector */}
       <section className="space-y-2">
-        <div className="flex items-center justify-between">
-          <span className="text-[13px] font-semibold uppercase tracking-widest text-[#9A9AA6]">
-            Định hướng mục tiêu
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[12px] font-semibold uppercase tracking-wider text-[#9A9AA6] whitespace-nowrap">
+            Mục tiêu tập
           </span>
-          <span className="text-[13px] text-[#9A9AA6] tabular-nums">
-            {goalMeta.repFocus} • Nghỉ {goalMeta.restFocus}
+          <span className="text-[12px] text-[#9A9AA6] tabular-nums whitespace-nowrap">
+            {goalMeta.repFocus} • Nghỉ {goalMeta.restFocus.replace(' giây', 's')}
           </span>
         </div>
 
@@ -187,14 +187,16 @@ export function TodayView() {
               Giáo án: <strong className="text-[#E5E5EC]">{activePlan.name}</strong>
             </p>
           </div>
-          <div className="text-right">
+          <div className="text-right shrink-0">
             <span
               className="font-display text-2xl font-extrabold leading-none tabular-nums"
               style={{ color: 'var(--accent)' }}
             >
               {weekSessions.length}/{weeklyTargetDays}
             </span>
-            <span className="block text-[12px] text-[#9A9AA6]">buổi hoàn thành</span>
+            <span className="block text-[12px] text-[#9A9AA6] whitespace-nowrap">
+              buổi tuần này
+            </span>
           </div>
         </div>
 

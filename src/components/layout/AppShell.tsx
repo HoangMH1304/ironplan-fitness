@@ -46,7 +46,7 @@ export function AppShell({ children }: AppShellProps) {
   }, [activeWorkout, isMinimized]);
 
   return (
-    <div className="min-h-dvh w-full bg-[#050507] sm:flex sm:flex-col sm:items-center sm:justify-center sm:py-6 sm:px-4">
+    <div className="h-full sm:min-h-dvh w-full bg-[#050507] sm:flex sm:flex-col sm:items-center sm:justify-center sm:py-6 sm:px-4">
       {/* Subtle Desktop Preview Notice */}
       <div className="hidden sm:flex items-center gap-2 mb-3 px-3 py-1 rounded-full bg-[#141418] border border-white/10 text-[13px] text-[#9A9AA6]">
         <Smartphone className="w-3.5 h-3.5 text-[var(--accent)]" />
@@ -56,8 +56,8 @@ export function AppShell({ children }: AppShellProps) {
         </span>
       </div>
 
-      {/* Main Mobile Container: Locked to exact viewport height on iPhone so BottomNav never scrolls away */}
-      <div className="relative w-full h-dvh max-h-dvh sm:h-[844px] sm:max-h-[844px] sm:max-w-[430px] bg-[var(--bg-primary)] sm:rounded-[40px] sm:border sm:border-white/12 sm:shadow-[0_24px_90px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden">
+      {/* Main Mobile Container: Full physical viewport height with flex-pinned Header + BottomNav */}
+      <div className="relative w-full h-full sm:h-[844px] sm:max-h-[844px] sm:max-w-[430px] bg-[var(--bg-primary)] sm:rounded-[40px] sm:border sm:border-white/12 sm:shadow-[0_24px_90px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden">
         <TopHeader />
 
         {isOffline && (
@@ -69,38 +69,36 @@ export function AppShell({ children }: AppShellProps) {
 
         <IosInstallBanner />
 
-        <main
-          className={`flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 pt-2 ${
-            activeWorkout && isMinimized ? 'pb-40' : 'pb-nav-safe'
-          }`}
-        >
+        <main className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 pt-2 pb-5">
           {children}
         </main>
 
-        {/* Minimized Active Workout Bar */}
+        {/* Minimized Active Workout Bar sits naturally right above BottomNav */}
         {activeWorkout && isMinimized && (
-          <button
-            type="button"
-            onClick={() => setMinimized(false)}
-            className="fixed sm:absolute bottom-[calc(76px+env(safe-area-inset-bottom,0px))] sm:bottom-[76px] inset-x-3 z-30 p-3 rounded-2xl flex items-center justify-between gap-2 shadow-xl active:scale-[0.98] transition-transform"
-            style={{
-              backgroundColor: 'var(--accent)',
-              color: 'var(--accent-foreground)',
-            }}
-          >
-            <div className="flex items-center gap-2 min-w-0">
-              <Flame className="w-4 h-4 shrink-0 animate-pulse" />
-              <div className="text-left min-w-0">
-                <p className="text-xs font-extrabold uppercase truncate leading-tight">
-                  Đang tập: {activeWorkout.dayTitle}
-                </p>
-                <p className="text-[12px] font-bold opacity-80 tabular-nums">
-                  {formatDuration(miniElapsed)} • Bấm để quay lại buổi tập
-                </p>
+          <div className="shrink-0 px-3 pb-2 bg-[var(--bg-primary)]">
+            <button
+              type="button"
+              onClick={() => setMinimized(false)}
+              className="w-full p-3 rounded-2xl flex items-center justify-between gap-2 shadow-xl active:scale-[0.98] transition-transform"
+              style={{
+                backgroundColor: 'var(--accent)',
+                color: 'var(--accent-foreground)',
+              }}
+            >
+              <div className="flex items-center gap-2 min-w-0">
+                <Flame className="w-4 h-4 shrink-0 animate-pulse" />
+                <div className="text-left min-w-0">
+                  <p className="text-xs font-extrabold uppercase truncate leading-tight">
+                    Đang tập: {activeWorkout.dayTitle}
+                  </p>
+                  <p className="text-[12px] font-bold opacity-80 tabular-nums">
+                    {formatDuration(miniElapsed)} • Bấm để quay lại buổi tập
+                  </p>
+                </div>
               </div>
-            </div>
-            <ChevronUp className="w-4 h-4 shrink-0" />
-          </button>
+              <ChevronUp className="w-4 h-4 shrink-0" />
+            </button>
+          </div>
         )}
 
         <BottomNav />
