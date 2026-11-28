@@ -104,9 +104,9 @@ body,
   padding-bottom: 12px;
 }
 
-/* Flush to bottom edge per user preference (ignores bottom safe area) */
+/* Gentle clearance right above iPhone Home Indicator (~19px on Face ID iPhones, 10px on desktop) */
 .pb-nav-bar {
-  padding-bottom: 8px;
+  padding-bottom: max(10px, calc(env(safe-area-inset-bottom, 0px) * 0.55));
 }
 
 /* Hide scrollbars cleanly for horizontal pill strips */
