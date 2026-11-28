@@ -66,13 +66,22 @@ body,
   touch-action: manipulation;
 }
 
-/* Lock outer document on mobile/iOS PWA so body never scrolls and BottomNav never floats up */
+/* Mobile viewport height: 100dvh in browser; full 100vh/100lvh in iOS Standalone PWA to eliminate black-translucent bottom gap */
 @media (max-width: 639px) {
   html,
   body,
   #root {
-    position: fixed;
-    inset: 0;
+    height: 100dvh;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 639px) and (display-mode: standalone) {
+  html,
+  body,
+  #root {
+    height: 100vh;
+    height: 100lvh;
     overflow: hidden;
   }
 }
@@ -92,12 +101,12 @@ body,
 }
 
 .pb-safe {
-  padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  padding-bottom: 12px;
 }
 
-/* Snug native iOS tab bar bottom clearance right above Home Indicator */
+/* Flush to bottom edge per user preference (ignores bottom safe area) */
 .pb-nav-bar {
-  padding-bottom: max(10px, calc(env(safe-area-inset-bottom, 0px) - 10px));
+  padding-bottom: 8px;
 }
 
 /* Hide scrollbars cleanly for horizontal pill strips */

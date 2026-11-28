@@ -372,7 +372,7 @@ export function TodayView() {
             </h2>
             <p className="text-xs text-[#9A9AA6] mt-1">{currentDay.focusVi}</p>
 
-            <div className="flex items-center gap-3 mt-2.5 text-[13px] font-medium text-[#D1D1DA] tabular-nums">
+            <div className="flex items-center gap-2 mt-2.5 text-[12px] font-medium text-[#D1D1DA] tabular-nums whitespace-nowrap">
               <span className="flex items-center gap-1">
                 <Clock className="w-3.5 h-3.5 text-[#9A9AA6]" />~
                 {currentDay.estimatedMinutes}p
