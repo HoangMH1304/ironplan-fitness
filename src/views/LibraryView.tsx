@@ -61,7 +61,7 @@ export function LibraryView() {
             Tên chuẩn tiếng Anh + kỹ thuật &amp; bản đồ cơ tiếng Việt
           </p>
         </div>
-        <span className="px-2.5 py-1 rounded-lg bg-[#141418] border border-white/[0.08] text-[11px] font-bold text-[#D1D1DA] tabular-nums">
+        <span className="px-2.5 py-1 rounded-lg bg-[#141418] border border-white/[0.08] text-[13px] font-bold text-[#D1D1DA] tabular-nums">
           {filtered.length}/{EXERCISES.length} bài
         </span>
       </div>
@@ -97,7 +97,7 @@ export function LibraryView() {
               key={m}
               type="button"
               onClick={() => setModeFilter(m)}
-              className="py-2 rounded-xl text-[11px] font-bold transition-colors active:scale-95"
+              className="py-2 rounded-xl text-[13px] font-bold transition-colors active:scale-95"
               style={{
                 backgroundColor: active ? 'var(--accent)' : '#141418',
                 color: active ? 'var(--accent-foreground)' : '#9A9AA6',
@@ -119,7 +119,7 @@ export function LibraryView() {
               key={pill.id}
               type="button"
               onClick={() => setMuscleFilter(pill.id)}
-              className="px-3 py-1.5 rounded-full text-[11px] font-semibold shrink-0 transition-colors"
+              className="px-3 py-1.5 rounded-full text-[13px] font-semibold shrink-0 transition-colors"
               style={{
                 backgroundColor: active ? 'var(--accent-soft)' : '#141418',
                 color: active ? 'var(--accent)' : '#9A9AA6',
@@ -146,7 +146,7 @@ export function LibraryView() {
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5 mb-1">
                 <span
-                  className="px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase tracking-wider"
+                  className="px-1.5 py-0.5 rounded text-[13px] font-extrabold uppercase tracking-wider"
                   style={{
                     backgroundColor: 'var(--accent-soft)',
                     color: 'var(--accent)',
@@ -154,13 +154,13 @@ export function LibraryView() {
                 >
                   {MODE_LABELS[ex.mode]}
                 </span>
-                <span className="text-[10px] text-[#7D7D8A] truncate">
+                <span className="text-[12px] text-[#7D7D8A] truncate">
                   {EQUIPMENT_LABELS[ex.equipment]}
                 </span>
               </div>
 
               <h3 className="text-xs font-bold text-white truncate">{ex.name}</h3>
-              <p className="text-[11px] text-[#9A9AA6] truncate mt-0.5">
+              <p className="text-[13px] text-[#9A9AA6] truncate mt-0.5">
                 {ex.viSubtitle}
               </p>
 
@@ -168,7 +168,7 @@ export function LibraryView() {
                 {ex.primaryMuscles.map((m) => (
                   <span
                     key={m}
-                    className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-white/[0.06] text-[#E5E5EC]"
+                    className="px-2 py-0.5 rounded-full text-[12px] font-medium bg-white/[0.06] text-[#E5E5EC]"
                   >
                     {MUSCLE_LABELS[m]}
                   </span>
@@ -186,7 +186,7 @@ export function LibraryView() {
             <p className="text-xs font-semibold text-white">
               Không tìm thấy bài tập nào
             </p>
-            <p className="text-[11px] text-[#9A9AA6]">
+            <p className="text-[13px] text-[#9A9AA6]">
               Thử xóa bộ lọc hoặc tìm từ khóa khác như Bench, Squat, Xà, HIIT...
             </p>
           </div>

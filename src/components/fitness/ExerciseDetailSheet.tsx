@@ -60,7 +60,7 @@ export function ExerciseDetailSheet({
               <div>
                 <div className="flex items-center gap-1.5 mb-1">
                   <span
-                    className="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider"
+                    className="px-2 py-0.5 rounded-md text-[12px] font-bold uppercase tracking-wider"
                     style={{
                       backgroundColor: 'var(--accent-soft)',
                       color: 'var(--accent)',
@@ -68,7 +68,7 @@ export function ExerciseDetailSheet({
                   >
                     {MODE_LABELS[exercise.mode]}
                   </span>
-                  <span className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-white/[0.06] text-[#D1D1DA]">
+                  <span className="px-2 py-0.5 rounded-md text-[12px] font-medium bg-white/[0.06] text-[#D1D1DA]">
                     {DIFFICULTY_LABELS[exercise.difficulty]}
                   </span>
                 </div>
@@ -99,7 +99,7 @@ export function ExerciseDetailSheet({
 
                 <div className="mt-4 pt-3 border-t border-white/[0.07] grid grid-cols-2 gap-2 text-xs">
                   <div>
-                    <span className="text-[10px] uppercase tracking-wider text-[#7D7D8A] block">
+                    <span className="text-[12px] uppercase tracking-wider text-[#7D7D8A] block">
                       Nhóm cơ chính
                     </span>
                     <span className="font-semibold text-white">
@@ -107,7 +107,7 @@ export function ExerciseDetailSheet({
                     </span>
                   </div>
                   <div>
-                    <span className="text-[10px] uppercase tracking-wider text-[#7D7D8A] block">
+                    <span className="text-[12px] uppercase tracking-wider text-[#7D7D8A] block">
                       Dụng cụ
                     </span>
                     <span className="font-semibold text-[#D1D1DA] flex items-center gap-1">
@@ -161,7 +161,7 @@ export function ExerciseDetailSheet({
                           className="text-left flex-1 min-w-0"
                         >
                           <p className="text-xs font-bold text-white truncate">{alt.name}</p>
-                          <p className="text-[11px] text-[#9A9AA6] truncate">
+                          <p className="text-[13px] text-[#9A9AA6] truncate">
                             {alt.viSubtitle} • {EQUIPMENT_LABELS[alt.equipment]}
                           </p>
                         </button>
@@ -172,7 +172,7 @@ export function ExerciseDetailSheet({
                               onSwapWith(alt.id);
                               onClose();
                             }}
-                            className="px-3 py-1.5 rounded-xl text-[11px] font-bold shrink-0 active:scale-95 transition-transform"
+                            className="px-3 py-1.5 rounded-xl text-[13px] font-bold shrink-0 active:scale-95 transition-transform"
                             style={{
                               backgroundColor: 'var(--accent)',
                               color: 'var(--accent-foreground)',

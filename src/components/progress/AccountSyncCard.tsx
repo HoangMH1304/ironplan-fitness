@@ -43,7 +43,7 @@ export function AccountSyncCard() {
           </h3>
         </div>
         <span
-          className="px-2 py-0.5 rounded-md text-[10px] font-bold"
+          className="px-2 py-0.5 rounded-md text-[12px] font-bold"
           style={{
             backgroundColor: user
               ? 'var(--accent-soft)'
@@ -85,9 +85,9 @@ export function AccountSyncCard() {
               <p className="text-xs font-bold text-white truncate">
                 {user.displayName}
               </p>
-              <p className="text-[11px] text-[#9A9AA6] truncate">{user.email}</p>
+              <p className="text-[13px] text-[#9A9AA6] truncate">{user.email}</p>
               {lastSyncedAt && (
-                <p className="text-[10px] text-emerald-400 flex items-center gap-1 mt-0.5 tabular-nums">
+                <p className="text-[12px] text-emerald-400 flex items-center gap-1 mt-0.5 tabular-nums">
                   <CheckCircle2 className="w-3 h-3" />
                   Đã đồng bộ lúc {formatSyncTime(lastSyncedAt)}
                 </p>
@@ -156,12 +156,12 @@ export function AccountSyncCard() {
       ) : (
         <div className="space-y-2.5">
           <p className="text-xs text-[#9A9AA6] leading-relaxed">
-            Hiện app đang lưu dữ liệu cục bộ (IndexedDB). Để bật <strong className="text-white">Đăng nhập Google &amp; Đồng bộ iPhone ↔ PC</strong>, chỉ cần thêm khóa Firebase vào file <code className="text-[11px] text-white bg-white/10 px-1.5 py-0.5 rounded">.env.local</code>.
+            Hiện app đang lưu dữ liệu cục bộ (IndexedDB). Để bật <strong className="text-white">Đăng nhập Google &amp; Đồng bộ iPhone ↔ PC</strong>, chỉ cần thêm khóa Firebase vào file <code className="text-[13px] text-white bg-white/10 px-1.5 py-0.5 rounded">.env.local</code>.
           </p>
           <button
             type="button"
             onClick={() => setShowGuide((v) => !v)}
-            className="w-full py-2 px-3 rounded-xl bg-white/[0.06] text-[11px] font-bold text-[#E5E5EC] flex items-center justify-between"
+            className="w-full py-2 px-3 rounded-xl bg-white/[0.06] text-[13px] font-bold text-[#E5E5EC] flex items-center justify-between"
           >
             <span>Xem 4 bước gắn Firebase miễn phí (~3 phút)</span>
             {showGuide ? (
@@ -171,7 +171,7 @@ export function AccountSyncCard() {
             )}
           </button>
           {showGuide && (
-            <ol className="text-[11px] text-[#9A9AA6] space-y-1.5 list-decimal list-inside p-3 rounded-2xl bg-[#0D0D12] border border-white/[0.06] leading-relaxed">
+            <ol className="text-[13px] text-[#9A9AA6] space-y-1.5 list-decimal list-inside p-3 rounded-2xl bg-[#0D0D12] border border-white/[0.06] leading-relaxed">
               <li>
                 Tạo project miễn phí tại <strong className="text-white">console.firebase.google.com</strong>.
               </li>
@@ -190,7 +190,7 @@ export function AccountSyncCard() {
       )}
 
       {syncError && (
-        <div className="p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-start gap-2 text-[11px] text-amber-200">
+        <div className="p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-start gap-2 text-[13px] text-amber-200">
           <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
           <span>{syncError}</span>
         </div>

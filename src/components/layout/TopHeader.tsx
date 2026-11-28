@@ -36,7 +36,7 @@ export function TopHeader() {
           <h1 className="font-display text-xl font-extrabold leading-none tracking-wider text-white">
             IRON<span style={{ color: 'var(--accent)' }}>PLAN</span>
           </h1>
-          <p className="text-[10px] font-medium uppercase tracking-widest text-[#9A9AA6] mt-0.5">
+          <p className="text-[12px] font-medium uppercase tracking-widest text-[#9A9AA6] mt-0.5">
             {goalMeta.shortLabel} • Flexible Split
           </p>
         </div>

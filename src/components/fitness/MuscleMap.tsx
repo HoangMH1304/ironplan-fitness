@@ -147,7 +147,7 @@ export function MuscleMap({
             />
           </svg>
           {!compact && (
-            <span className="text-[10px] font-semibold uppercase tracking-widest text-[#7D7D8A] mt-1">
+            <span className="text-[12px] font-semibold uppercase tracking-widest text-[#7D7D8A] mt-1">
               Mặt trước
             </span>
           )}
@@ -236,7 +236,7 @@ export function MuscleMap({
             />
           </svg>
           {!compact && (
-            <span className="text-[10px] font-semibold uppercase tracking-widest text-[#7D7D8A] mt-1">
+            <span className="text-[12px] font-semibold uppercase tracking-widest text-[#7D7D8A] mt-1">
               Mặt sau
             </span>
           )}
@@ -245,7 +245,7 @@ export function MuscleMap({
 
       {/* Legend (Full mode only) */}
       {!compact && (
-        <div className="flex items-center gap-4 mt-3 text-[10px] text-[#9A9AA6]">
+        <div className="flex items-center gap-4 mt-3 text-[12px] text-[#9A9AA6]">
           <span className="flex items-center gap-1.5">
             <span
               className="w-2.5 h-2.5 rounded-full"

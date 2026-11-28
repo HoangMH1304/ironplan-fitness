@@ -76,7 +76,7 @@ export function RestTimerBar() {
                   <p className="font-display text-lg font-extrabold uppercase leading-none">
                     Hết giờ nghỉ — Vào hiệp tiếp!
                   </p>
-                  <p className="text-[11px] opacity-80 mt-0.5 truncate max-w-[230px]">
+                  <p className="text-[13px] opacity-80 mt-0.5 truncate max-w-[230px]">
                     {restTimer.exerciseName}
                   </p>
                 </div>
@@ -118,7 +118,7 @@ export function RestTimerBar() {
                     >
                       {formatDuration(remainingSec)}
                     </span>
-                    <span className="text-[10px] text-[#9A9AA6] truncate block max-w-[125px]">
+                    <span className="text-[12px] text-[#9A9AA6] truncate block max-w-[125px]">
                       Nghỉ • {restTimer.exerciseName}
                     </span>
                   </div>
@@ -128,21 +128,21 @@ export function RestTimerBar() {
                   <button
                     type="button"
                     onClick={() => adjustRestTimer(-15)}
-                    className="px-2.5 py-2 rounded-xl bg-white/[0.08] text-[11px] font-bold text-white tabular-nums active:scale-95 transition-transform"
+                    className="px-2.5 py-2 rounded-xl bg-white/[0.08] text-[13px] font-bold text-white tabular-nums active:scale-95 transition-transform"
                   >
                     -15s
                   </button>
                   <button
                     type="button"
                     onClick={() => adjustRestTimer(15)}
-                    className="px-2.5 py-2 rounded-xl bg-white/[0.08] text-[11px] font-bold text-white tabular-nums active:scale-95 transition-transform"
+                    className="px-2.5 py-2 rounded-xl bg-white/[0.08] text-[13px] font-bold text-white tabular-nums active:scale-95 transition-transform"
                   >
                     +15s
                   </button>
                   <button
                     type="button"
                     onClick={clearRestTimer}
-                    className="px-2.5 py-2 rounded-xl text-[11px] font-bold flex items-center gap-1 active:scale-95 transition-transform"
+                    className="px-2.5 py-2 rounded-xl text-[13px] font-bold flex items-center gap-1 active:scale-95 transition-transform"
                     style={{
                       backgroundColor: 'var(--accent)',
                       color: 'var(--accent-foreground)',

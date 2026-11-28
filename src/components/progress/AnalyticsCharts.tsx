@@ -21,7 +21,7 @@ export function WeeklyVolumeChart({
     <div className="space-y-3">
       <div className="flex items-end justify-between">
         <div>
-          <p className="text-[10px] uppercase tracking-wider text-[#7D7D8A]">
+          <p className="text-[12px] uppercase tracking-wider text-[#7D7D8A]">
             {active ? `Tuần ${active.label}` : 'Volume tuần'}
           </p>
           <p className="font-display text-2xl font-extrabold text-white tabular-nums leading-tight">
@@ -30,7 +30,7 @@ export function WeeklyVolumeChart({
           </p>
         </div>
         <span
-          className="px-2.5 py-1 rounded-lg text-[11px] font-bold tabular-nums"
+          className="px-2.5 py-1 rounded-lg text-[13px] font-bold tabular-nums"
           style={{
             backgroundColor: 'var(--accent-soft)',
             color: 'var(--accent)',
@@ -66,7 +66,7 @@ export function WeeklyVolumeChart({
                 />
               </div>
               <span
-                className="text-[10px] font-semibold tabular-nums"
+                className="text-[12px] font-semibold tabular-nums"
                 style={{ color: isSelected ? 'var(--accent)' : '#7D7D8A' }}
               >
                 {point.label}
@@ -141,7 +141,7 @@ export function TrendLineChart({
     <div className="space-y-2">
       <div className="flex items-end justify-between">
         <div>
-          <p className="text-[10px] uppercase tracking-wider text-[#7D7D8A]">
+          <p className="text-[12px] uppercase tracking-wider text-[#7D7D8A]">
             {active.label}
             {active.subLabel ? ` • ${active.subLabel}` : ''}
           </p>
@@ -151,7 +151,7 @@ export function TrendLineChart({
           </p>
         </div>
         {data.length >= 2 && (
-          <span className="text-[11px] font-bold text-[#9A9AA6] tabular-nums">
+          <span className="text-[13px] font-bold text-[#9A9AA6] tabular-nums">
             {data[data.length - 1].value - data[0].value >= 0 ? '+' : ''}
             {(data[data.length - 1].value - data[0].value).toFixed(1)} {unit}
           </span>
@@ -221,7 +221,7 @@ export function TrendLineChart({
         })}
       </svg>
 
-      <div className="flex justify-between text-[10px] text-[#7D7D8A] tabular-nums px-1">
+      <div className="flex justify-between text-[12px] text-[#7D7D8A] tabular-nums px-1">
         <span>{data[0].label}</span>
         {data.length > 2 && <span>{data[Math.floor(data.length / 2)].label}</span>}
         {data.length > 1 && <span>{data[data.length - 1].label}</span>}

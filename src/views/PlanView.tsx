@@ -154,7 +154,7 @@ export function PlanView() {
               <button
                 type="button"
                 onClick={() => void resetPlanToDefault(inspectingPlan.id)}
-                className="px-2.5 py-1.5 rounded-xl bg-white/[0.06] text-[11px] font-semibold text-[#9A9AA6] flex items-center gap-1 active:scale-95"
+                className="px-2.5 py-1.5 rounded-xl bg-white/[0.06] text-[13px] font-semibold text-[#9A9AA6] flex items-center gap-1 active:scale-95"
               >
                 <RotateCcw className="w-3 h-3" />
                 Mặc định
@@ -163,7 +163,7 @@ export function PlanView() {
             <button
               type="button"
               onClick={() => setEditing((v) => !v)}
-              className="px-3 py-1.5 rounded-xl text-[11px] font-bold transition-colors"
+              className="px-3 py-1.5 rounded-xl text-[13px] font-bold transition-colors"
               style={{
                 backgroundColor: editing ? 'var(--accent)' : '#1C1C22',
                 color: editing ? 'var(--accent-foreground)' : '#F5F5F7',
@@ -181,19 +181,19 @@ export function PlanView() {
               <h2 className="font-display text-2xl font-extrabold uppercase tracking-wide text-white leading-tight">
                 {inspectingPlan.name}
               </h2>
-              <p className="text-[11px] text-[#9A9AA6] mt-1 leading-relaxed">
+              <p className="text-[13px] text-[#9A9AA6] mt-1 leading-relaxed">
                 {inspectingPlan.description}
               </p>
             </div>
           </div>
 
           <div className="flex items-center justify-between gap-2 pt-1">
-            <span className="text-[11px] text-[#D1D1DA] font-medium">
+            <span className="text-[13px] text-[#D1D1DA] font-medium">
               {inspectingPlan.days.length} buổi xoay vòng • {inspectingPlan.recommendedDaysPerWeek}
             </span>
             {isCurrentActive ? (
               <span
-                className="px-3 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1"
+                className="px-3 py-1.5 rounded-xl text-[13px] font-bold flex items-center gap-1"
                 style={{
                   backgroundColor: 'var(--accent-soft)',
                   color: 'var(--accent)',
@@ -257,7 +257,7 @@ export function PlanView() {
                 {activeDay.targetMuscles.map((m) => (
                   <span
                     key={m}
-                    className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-white/[0.06] text-[#E5E5EC]"
+                    className="px-2 py-0.5 rounded-full text-[12px] font-medium bg-white/[0.06] text-[#E5E5EC]"
                   >
                     {MUSCLE_LABELS[m]}
                   </span>
@@ -292,7 +292,7 @@ export function PlanView() {
                       <p className="text-xs font-bold text-white truncate">
                         {idx + 1}. {ex.name}
                       </p>
-                      <p className="text-[11px] text-[#9A9AA6] truncate">
+                      <p className="text-[13px] text-[#9A9AA6] truncate">
                         {ex.viSubtitle}
                       </p>
                     </button>
@@ -302,7 +302,7 @@ export function PlanView() {
                         <span className="text-xs font-bold text-white tabular-nums block">
                           {planned.targetSets} × {planned.repRange}
                         </span>
-                        <span className="text-[10px] text-[#7D7D8A] flex items-center justify-end gap-0.5 tabular-nums">
+                        <span className="text-[12px] text-[#7D7D8A] flex items-center justify-end gap-0.5 tabular-nums">
                           <Clock className="w-2.5 h-2.5" />
                           {planned.restSeconds}s
                         </span>
@@ -341,7 +341,7 @@ export function PlanView() {
                   </div>
 
                   {editing && (
-                    <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/[0.06] text-[11px]">
+                    <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/[0.06] text-[13px]">
                       <div className="flex items-center gap-1.5">
                         <span className="text-[#9A9AA6]">Set:</span>
                         <button
@@ -558,7 +558,7 @@ export function PlanView() {
                   <div className="flex flex-wrap items-center gap-1.5 mb-1">
                     {isActive && (
                       <span
-                        className="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase"
+                        className="px-2 py-0.5 rounded-md text-[12px] font-extrabold uppercase"
                         style={{
                           backgroundColor: 'var(--accent)',
                           color: 'var(--accent-foreground)',
@@ -569,7 +569,7 @@ export function PlanView() {
                     )}
                     {recommended && (
                       <span
-                        className="px-2 py-0.5 rounded-md text-[10px] font-bold flex items-center gap-1"
+                        className="px-2 py-0.5 rounded-md text-[12px] font-bold flex items-center gap-1"
                         style={{
                           backgroundColor: 'var(--accent-soft)',
                           color: 'var(--accent)',
@@ -580,13 +580,13 @@ export function PlanView() {
                       </span>
                     )}
                     {plan.isCustom && (
-                      <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-white/[0.08] text-[#D1D1DA]">
+                      <span className="px-2 py-0.5 rounded-md text-[12px] font-semibold bg-white/[0.08] text-[#D1D1DA]">
                         Đã tùy chỉnh
                       </span>
                     )}
                   </div>
                   <h3 className="font-bold text-sm text-white">{plan.name}</h3>
-                  <p className="text-[11px] text-[#9A9AA6] mt-0.5">
+                  <p className="text-[13px] text-[#9A9AA6] mt-0.5">
                     {plan.days.length} buổi xoay vòng • {plan.recommendedDaysPerWeek}
                   </p>
                 </div>
@@ -603,7 +603,7 @@ export function PlanView() {
                   {plan.days.map((d) => (
                     <span
                       key={d.id}
-                      className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#0E0E13] text-[#D1D1DA] border border-white/[0.07]"
+                      className="px-2 py-0.5 rounded-md text-[12px] font-bold bg-[#0E0E13] text-[#D1D1DA] border border-white/[0.07]"
                     >
                       {d.code}
                     </span>
@@ -614,7 +614,7 @@ export function PlanView() {
                   {plan.modes.map((m) => (
                     <span
                       key={m}
-                      className="text-[10px] font-medium text-[#9A9AA6]"
+                      className="text-[12px] font-medium text-[#9A9AA6]"
                     >
                       {MODE_LABELS[m]}
                     </span>

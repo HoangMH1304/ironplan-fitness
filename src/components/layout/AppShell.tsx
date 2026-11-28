@@ -48,7 +48,7 @@ export function AppShell({ children }: AppShellProps) {
   return (
     <div className="min-h-dvh w-full bg-[#050507] sm:flex sm:flex-col sm:items-center sm:justify-center sm:py-6 sm:px-4">
       {/* Subtle Desktop Preview Notice */}
-      <div className="hidden sm:flex items-center gap-2 mb-3 px-3 py-1 rounded-full bg-[#141418] border border-white/10 text-[11px] text-[#9A9AA6]">
+      <div className="hidden sm:flex items-center gap-2 mb-3 px-3 py-1 rounded-full bg-[#141418] border border-white/10 text-[13px] text-[#9A9AA6]">
         <Smartphone className="w-3.5 h-3.5 text-[var(--accent)]" />
         <span>
           Khung mô phỏng iPhone • Mở trên Safari iOS →{' '}
@@ -61,7 +61,7 @@ export function AppShell({ children }: AppShellProps) {
         <TopHeader />
 
         {isOffline && (
-          <div className="shrink-0 mx-4 mt-2 px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center gap-2 text-[11px] text-amber-200">
+          <div className="shrink-0 mx-4 mt-2 px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center gap-2 text-[13px] text-amber-200">
             <WifiOff className="w-3.5 h-3.5 shrink-0" />
             <span>Chế độ Offline — dữ liệu đang lưu trên máy, sẽ tự đồng bộ khi có mạng.</span>
           </div>
@@ -94,7 +94,7 @@ export function AppShell({ children }: AppShellProps) {
                 <p className="text-xs font-extrabold uppercase truncate leading-tight">
                   Đang tập: {activeWorkout.dayTitle}
                 </p>
-                <p className="text-[10px] font-bold opacity-80 tabular-nums">
+                <p className="text-[12px] font-bold opacity-80 tabular-nums">
                   {formatDuration(miniElapsed)} • Bấm để quay lại buổi tập
                 </p>
               </div>

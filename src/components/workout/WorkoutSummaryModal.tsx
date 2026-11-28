@@ -42,7 +42,7 @@ export function WorkoutSummaryModal() {
                 <Trophy className="w-7 h-7" />
               </div>
               <p
-                className="text-[11px] font-extrabold uppercase tracking-widest"
+                className="text-[13px] font-extrabold uppercase tracking-widest"
                 style={{ color: 'var(--accent)' }}
               >
                 Hoàn thành buổi tập!
@@ -62,7 +62,7 @@ export function WorkoutSummaryModal() {
                 <span className="font-display text-xl font-extrabold text-white tabular-nums block">
                   {formatDuration(summary.session.durationSeconds)}
                 </span>
-                <span className="text-[10px] text-[#7D7D8A]">Thời gian</span>
+                <span className="text-[12px] text-[#7D7D8A]">Thời gian</span>
               </div>
 
               <div className="rounded-2xl bg-[#0D0D12] border border-white/[0.07] p-3 text-center">
@@ -70,7 +70,7 @@ export function WorkoutSummaryModal() {
                 <span className="font-display text-xl font-extrabold text-white tabular-nums block">
                   {summary.session.totalVolume.toLocaleString('vi-VN')}
                 </span>
-                <span className="text-[10px] text-[#7D7D8A]">Volume ({weightUnit})</span>
+                <span className="text-[12px] text-[#7D7D8A]">Volume ({weightUnit})</span>
               </div>
 
               <div className="rounded-2xl bg-[#0D0D12] border border-white/[0.07] p-3 text-center">
@@ -78,7 +78,7 @@ export function WorkoutSummaryModal() {
                 <span className="font-display text-xl font-extrabold text-white tabular-nums block">
                   {summary.completedSetsCount}
                 </span>
-                <span className="text-[10px] text-[#7D7D8A]">Hiệp hoàn tất</span>
+                <span className="text-[12px] text-[#7D7D8A]">Hiệp hoàn tất</span>
               </div>
             </div>
 

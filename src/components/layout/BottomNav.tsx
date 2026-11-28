@@ -46,7 +46,7 @@ export function BottomNav() {
                 strokeWidth={isActive ? 2.4 : 1.9}
               />
               <span
-                className="relative z-10 text-[10px] font-semibold mt-1 transition-colors"
+                className="relative z-10 text-[12px] font-semibold mt-1 transition-colors"
                 style={{ color: isActive ? '#F5F5F7' : '#7D7D8A' }}
               >
                 {label}

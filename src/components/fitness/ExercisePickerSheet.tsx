@@ -92,7 +92,7 @@ export function ExercisePickerSheet({
                     key={m}
                     type="button"
                     onClick={() => setModeFilter(m)}
-                    className="px-3 py-1 rounded-full text-[11px] font-bold transition-colors"
+                    className="px-3 py-1 rounded-full text-[13px] font-bold transition-colors"
                     style={{
                       backgroundColor:
                         modeFilter === m ? 'var(--accent)' : '#1C1C22',
@@ -119,7 +119,7 @@ export function ExercisePickerSheet({
                 >
                   <div className="min-w-0">
                     <p className="text-xs font-bold text-white truncate">{ex.name}</p>
-                    <p className="text-[11px] text-[#9A9AA6] truncate">
+                    <p className="text-[13px] text-[#9A9AA6] truncate">
                       {ex.viSubtitle} •{' '}
                       {ex.primaryMuscles.map((m) => MUSCLE_LABELS[m]).join(', ')}
                     </p>

@@ -319,7 +319,7 @@ export function ProgressView() {
                 key={tab.id}
                 type="button"
                 onClick={() => setSubTab(tab.id)}
-                className="py-2 rounded-xl text-[11px] font-bold transition-colors"
+                className="py-2 rounded-xl text-[13px] font-bold transition-colors"
                 style={{
                   backgroundColor: active ? 'var(--accent)' : 'transparent',
                   color: active ? 'var(--accent-foreground)' : '#9A9AA6',
@@ -338,20 +338,20 @@ export function ProgressView() {
           {/* 4 KPI Cards */}
           <div className="grid grid-cols-2 gap-2.5">
             <div className="card-surface rounded-2xl p-3.5">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#7D7D8A] flex items-center gap-1">
+              <span className="text-[12px] font-bold uppercase tracking-wider text-[#7D7D8A] flex items-center gap-1">
                 <Flame className="w-3 h-3" style={{ color: 'var(--accent)' }} />
                 Tổng buổi tập
               </span>
               <p className="font-display text-3xl font-extrabold text-white tabular-nums mt-1">
                 {kpis.totalSessions}
               </p>
-              <p className="text-[10px] text-[#9A9AA6]">
+              <p className="text-[12px] text-[#9A9AA6]">
                 {kpis.activeWeeks} tuần duy trì
               </p>
             </div>
 
             <div className="card-surface rounded-2xl p-3.5">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#7D7D8A] flex items-center gap-1">
+              <span className="text-[12px] font-bold uppercase tracking-wider text-[#7D7D8A] flex items-center gap-1">
                 <Award className="w-3 h-3" style={{ color: 'var(--accent)' }} />
                 Tổng Volume
               </span>
@@ -360,7 +360,7 @@ export function ProgressView() {
                   ? `${(kpis.totalVolume / 1000).toFixed(1)}t`
                   : kpis.totalVolume}
               </p>
-              <p className="text-[10px] text-[#9A9AA6]">
+              <p className="text-[12px] text-[#9A9AA6]">
                 {kpis.totalPRs} kỷ lục PR đạt được
               </p>
             </div>
@@ -373,12 +373,12 @@ export function ProgressView() {
                 <Calendar className="w-4 h-4" style={{ color: 'var(--accent)' }} />
                 Lịch tập {monthCalendar.monthLabel}
               </span>
-              <span className="text-[11px] font-bold text-[#9A9AA6] tabular-nums">
+              <span className="text-[13px] font-bold text-[#9A9AA6] tabular-nums">
                 {monthCalendar.workoutDays.size} ngày đã tập
               </span>
             </div>
 
-            <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-[#646470]">
+            <div className="grid grid-cols-7 gap-1 text-center text-[12px] font-bold text-[#646470]">
               {['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((d) => (
                 <span key={d}>{d}</span>
               ))}
@@ -395,7 +395,7 @@ export function ProgressView() {
                   return (
                     <div
                       key={dayNum}
-                      className="aspect-square rounded-xl flex items-center justify-center text-[11px] font-bold tabular-nums"
+                      className="aspect-square rounded-xl flex items-center justify-center text-[13px] font-bold tabular-nums"
                       style={{
                         backgroundColor: hasWorkout
                           ? 'var(--accent)'
@@ -440,7 +440,7 @@ export function ProgressView() {
                 <select
                   value={activeExId}
                   onChange={(e) => setSelectedExId(e.target.value)}
-                  className="max-w-[175px] px-2.5 py-1.5 rounded-xl bg-[#0D0D12] border border-white/10 text-[11px] font-semibold text-white focus:outline-none"
+                  className="max-w-[175px] px-2.5 py-1.5 rounded-xl bg-[#0D0D12] border border-white/10 text-[13px] font-semibold text-white focus:outline-none"
                 >
                   {loggedExercises.map((id) => (
                     <option key={id} value={id}>
@@ -465,7 +465,7 @@ export function ProgressView() {
                 Theo dõi Cân nặng (Tăng / Giảm cân)
               </h3>
               {bodyWeights.length > 0 && (
-                <span className="text-[11px] font-bold text-[#9A9AA6] tabular-nums">
+                <span className="text-[13px] font-bold text-[#9A9AA6] tabular-nums">
                   Mới nhất: {bodyWeights[bodyWeights.length - 1].weightKg} kg
                 </span>
               )}
@@ -509,7 +509,7 @@ export function ProgressView() {
                   .map((entry) => (
                     <div
                       key={entry.id}
-                      className="flex items-center justify-between text-[11px] text-[#9A9AA6]"
+                      className="flex items-center justify-between text-[13px] text-[#9A9AA6]"
                     >
                       <span className="tabular-nums">{entry.date}</span>
                       <div className="flex items-center gap-2">
@@ -573,7 +573,7 @@ export function ProgressView() {
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <p className="text-[11px] text-[#9A9AA6]">{dateText}</p>
+                        <p className="text-[13px] text-[#9A9AA6]">{dateText}</p>
                         <h3 className="font-display text-xl font-extrabold uppercase text-white leading-tight mt-0.5">
                           {session.dayTitle}
                         </h3>
@@ -581,7 +581,7 @@ export function ProgressView() {
                       <div className="flex items-center gap-1.5">
                         {session.personalRecordsCount > 0 && (
                           <span
-                            className="px-2 py-0.5 rounded-md text-[10px] font-extrabold"
+                            className="px-2 py-0.5 rounded-md text-[12px] font-extrabold"
                             style={{
                               backgroundColor: 'var(--accent-soft)',
                               color: 'var(--accent)',
@@ -598,7 +598,7 @@ export function ProgressView() {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-3 text-[11px] font-semibold text-[#D1D1DA] tabular-nums">
+                    <div className="flex items-center gap-3 text-[13px] font-semibold text-[#D1D1DA] tabular-nums">
                       <span className="flex items-center gap-1">
                         <Clock className="w-3 h-3 text-[#9A9AA6]" />
                         {formatDuration(session.durationSeconds)}
@@ -627,7 +627,7 @@ export function ProgressView() {
                               {completedSets.map((s) => (
                                 <span
                                   key={s.id}
-                                  className="px-2 py-1 rounded-lg bg-[#0E0E13] border border-white/[0.07] text-[11px] text-[#D1D1DA] tabular-nums"
+                                  className="px-2 py-1 rounded-lg bg-[#0E0E13] border border-white/[0.07] text-[13px] text-[#D1D1DA] tabular-nums"
                                 >
                                   {s.durationSeconds
                                     ? `${s.durationSeconds}s`
@@ -644,7 +644,7 @@ export function ProgressView() {
                       <button
                         type="button"
                         onClick={() => void handleDeleteSession(session.id)}
-                        className="w-full py-2 rounded-xl bg-red-500/10 text-[11px] font-bold text-red-400 flex items-center justify-center gap-1"
+                        className="w-full py-2 rounded-xl bg-red-500/10 text-[13px] font-bold text-red-400 flex items-center justify-center gap-1"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                         Xóa buổi tập này
@@ -699,7 +699,7 @@ export function ProgressView() {
               />
             </div>
             {backupMessage && (
-              <p className="text-[11px] text-emerald-400">{backupMessage}</p>
+              <p className="text-[13px] text-emerald-400">{backupMessage}</p>
             )}
           </section>
 
@@ -740,7 +740,7 @@ export function ProgressView() {
                       />
                       <div className="text-left">
                         <p className="text-xs font-bold text-white">{theme.name}</p>
-                        <p className="text-[11px] text-[#9A9AA6]">
+                        <p className="text-[13px] text-[#9A9AA6]">
                           {theme.description}
                         </p>
                       </div>
@@ -837,7 +837,7 @@ export function ProgressView() {
                 Cài lên iPhone (iOS PWA Fullscreen)
               </h3>
             </div>
-            <ol className="text-[11px] text-[#9A9AA6] space-y-1 list-decimal list-inside leading-relaxed">
+            <ol className="text-[13px] text-[#9A9AA6] space-y-1 list-decimal list-inside leading-relaxed">
               <li>
                 Mở link GitHub Pages của app bằng trình duyệt{' '}
                 <strong className="text-white">Safari</strong> trên iPhone.

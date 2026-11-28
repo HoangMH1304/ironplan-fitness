@@ -29,7 +29,7 @@ export function IosInstallBanner() {
   };
 
   return (
-    <div className="shrink-0 mx-4 mt-2 p-3 rounded-2xl bg-[#181822] border border-white/12 flex items-start gap-2.5 text-[11px] text-[#D1D1DA]">
+    <div className="shrink-0 mx-4 mt-2 p-3 rounded-2xl bg-[#181822] border border-white/12 flex items-start gap-2.5 text-[13px] text-[#D1D1DA]">
       <div
         className="w-7 h-7 rounded-xl flex items-center justify-center shrink-0 mt-0.5"
         style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}

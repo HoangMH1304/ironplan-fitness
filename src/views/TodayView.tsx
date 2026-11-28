@@ -121,10 +121,10 @@ export function TodayView() {
       {/* 1. Training Goal Selector */}
       <section className="space-y-2">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-semibold uppercase tracking-widest text-[#9A9AA6]">
+          <span className="text-[13px] font-semibold uppercase tracking-widest text-[#9A9AA6]">
             Định hướng mục tiêu
           </span>
-          <span className="text-[11px] text-[#9A9AA6] tabular-nums">
+          <span className="text-[13px] text-[#9A9AA6] tabular-nums">
             {goalMeta.repFocus} • Nghỉ {goalMeta.restFocus}
           </span>
         </div>
@@ -165,7 +165,7 @@ export function TodayView() {
                     </span>
                   )}
                 </div>
-                <p className="text-[10px] text-[#9A9AA6] mt-1 line-clamp-1">
+                <p className="text-[12px] text-[#9A9AA6] mt-1 line-clamp-1">
                   {goalKey === 'bulk'
                     ? 'Tăng tạ & cơ'
                     : goalKey === 'cut'
@@ -183,7 +183,7 @@ export function TodayView() {
         <div className="flex items-center justify-between">
           <div>
             <p className="text-xs font-semibold text-white">Nhịp tập tuần này</p>
-            <p className="text-[11px] text-[#9A9AA6]">
+            <p className="text-[13px] text-[#9A9AA6]">
               Giáo án: <strong className="text-[#E5E5EC]">{activePlan.name}</strong>
             </p>
           </div>
@@ -194,7 +194,7 @@ export function TodayView() {
             >
               {weekSessions.length}/{weeklyTargetDays}
             </span>
-            <span className="block text-[10px] text-[#9A9AA6]">buổi hoàn thành</span>
+            <span className="block text-[12px] text-[#9A9AA6]">buổi hoàn thành</span>
           </div>
         </div>
 
@@ -219,7 +219,7 @@ export function TodayView() {
                 }}
               >
                 <span
-                  className="text-[10px] font-bold"
+                  className="text-[12px] font-bold"
                   style={{ color: isDone || isToday ? 'var(--accent)' : '#9A9AA6' }}
                 >
                   {day}
@@ -253,13 +253,13 @@ export function TodayView() {
       {/* 3. Flexible Session Switcher */}
       <section className="space-y-2">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-semibold uppercase tracking-widest text-[#9A9AA6]">
+          <span className="text-[13px] font-semibold uppercase tracking-widest text-[#9A9AA6]">
             Chọn buổi tập hôm nay
           </span>
           <button
             type="button"
             onClick={() => setActiveTab('plan')}
-            className="text-[11px] font-semibold flex items-center gap-0.5"
+            className="text-[13px] font-semibold flex items-center gap-0.5"
             style={{ color: 'var(--accent)' }}
           >
             Đổi giáo án
@@ -370,7 +370,7 @@ export function TodayView() {
             </h2>
             <p className="text-xs text-[#9A9AA6] mt-1">{currentDay.focusVi}</p>
 
-            <div className="flex items-center gap-3 mt-2.5 text-[11px] font-medium text-[#D1D1DA] tabular-nums">
+            <div className="flex items-center gap-3 mt-2.5 text-[13px] font-medium text-[#D1D1DA] tabular-nums">
               <span className="flex items-center gap-1">
                 <Clock className="w-3.5 h-3.5 text-[#9A9AA6]" />~
                 {currentDay.estimatedMinutes}p
@@ -385,7 +385,7 @@ export function TodayView() {
               {currentDay.targetMuscles.map((muscle) => (
                 <span
                   key={muscle}
-                  className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-white/[0.06] text-[#E5E5EC] border border-white/[0.08]"
+                  className="px-2 py-0.5 rounded-full text-[12px] font-medium bg-white/[0.06] text-[#E5E5EC] border border-white/[0.08]"
                 >
                   {MUSCLE_LABELS[muscle]}
                 </span>
@@ -400,7 +400,7 @@ export function TodayView() {
 
         {/* Exercise Stack */}
         <div className="mt-4 pt-3.5 border-t border-white/[0.08] space-y-2">
-          <div className="flex items-center justify-between text-[10px] uppercase tracking-wider text-[#7D7D8A] px-0.5">
+          <div className="flex items-center justify-between text-[12px] uppercase tracking-wider text-[#7D7D8A] px-0.5">
             <span>Danh sách bài tập (bấm xem kỹ thuật / đổi bài)</span>
             <span>Set × Reps</span>
           </div>
@@ -419,21 +419,21 @@ export function TodayView() {
                 className="w-full flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.05] text-left active:scale-[0.99] transition-all"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="w-6 h-6 rounded-lg bg-white/[0.07] text-[11px] font-bold text-[#9A9AA6] flex items-center justify-center shrink-0 tabular-nums">
+                  <span className="w-6 h-6 rounded-lg bg-white/[0.07] text-[13px] font-bold text-[#9A9AA6] flex items-center justify-center shrink-0 tabular-nums">
                     {idx + 1}
                   </span>
                   <div className="min-w-0">
                     <p className="text-xs font-bold text-[#F5F5F7] truncate">
                       {ex.name}
                     </p>
-                    <p className="text-[10px] text-[#8E8E9B] truncate">
+                    <p className="text-[12px] text-[#8E8E9B] truncate">
                       {ex.viSubtitle}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="text-[11px] font-bold text-[#E5E5EC] tabular-nums">
+                  <span className="text-[13px] font-bold text-[#E5E5EC] tabular-nums">
                     {planned.targetSets} × {planned.repRange}
                   </span>
                   {quickOverride === 'plan' ? (
@@ -476,7 +476,7 @@ export function TodayView() {
             <Target className="w-3.5 h-3.5 text-[#9A9AA6]" />
             Định hướng: {goalMeta.label}
           </p>
-          <p className="text-[11px] text-[#9A9AA6] mt-1 leading-relaxed">
+          <p className="text-[13px] text-[#9A9AA6] mt-1 leading-relaxed">
             {goalMeta.tagline}. Gợi ý:{' '}
             <strong className="text-[#E5E5EC]">{goalMeta.cardioAdvice}</strong>.
           </p>
