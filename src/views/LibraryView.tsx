@@ -6,6 +6,7 @@ import {
   MODE_LABELS,
   MUSCLE_LABELS,
 } from '../data/exercises';
+import { getExerciseThumbnailUrl } from '../data/exerciseMedia';
 import { ExerciseDetailSheet } from '../components/fitness/ExerciseDetailSheet';
 import type { Exercise, MuscleGroup, WorkoutMode } from '../types/fitness';
 
@@ -136,49 +137,63 @@ export function LibraryView() {
 
       {/* Exercise List */}
       <div className="space-y-2">
-        {filtered.map((ex) => (
-          <button
-            key={ex.id}
-            type="button"
-            onClick={() => setSelectedExercise(ex)}
-            className="w-full card-surface rounded-2xl p-3.5 flex items-center justify-between gap-3 text-left active:scale-[0.99] transition-transform"
-          >
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1.5 mb-1">
-                <span
-                  className="px-1.5 py-0.5 rounded text-[13px] font-extrabold uppercase tracking-wider"
-                  style={{
-                    backgroundColor: 'var(--accent-soft)',
-                    color: 'var(--accent)',
-                  }}
-                >
-                  {MODE_LABELS[ex.mode]}
-                </span>
-                <span className="text-[12px] text-[#7D7D8A] truncate">
-                  {EQUIPMENT_LABELS[ex.equipment]}
-                </span>
-              </div>
+        {filtered.map((ex) => {
+          const thumb = getExerciseThumbnailUrl(ex.id);
+          return (
+            <button
+              key={ex.id}
+              type="button"
+              onClick={() => setSelectedExercise(ex)}
+              className="w-full card-surface rounded-2xl p-3 flex items-center justify-between gap-3 text-left active:scale-[0.99] transition-transform"
+            >
+              {thumb && (
+                <div className="w-16 h-16 rounded-xl overflow-hidden bg-[#0D0D11] border border-white/[0.08] shrink-0">
+                  <img
+                    src={thumb}
+                    alt={ex.name}
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              )}
 
-              <h3 className="text-xs font-bold text-white truncate">{ex.name}</h3>
-              <p className="text-[13px] text-[#9A9AA6] truncate mt-0.5">
-                {ex.viSubtitle}
-              </p>
-
-              <div className="flex flex-wrap gap-1 mt-2">
-                {ex.primaryMuscles.map((m) => (
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-1.5 mb-0.5">
                   <span
-                    key={m}
-                    className="px-2 py-0.5 rounded-full text-[12px] font-medium bg-white/[0.06] text-[#E5E5EC]"
+                    className="px-1.5 py-0.5 rounded text-[11px] font-extrabold uppercase tracking-wider"
+                    style={{
+                      backgroundColor: 'var(--accent-soft)',
+                      color: 'var(--accent)',
+                    }}
                   >
-                    {MUSCLE_LABELS[m]}
+                    {MODE_LABELS[ex.mode]}
                   </span>
-                ))}
-              </div>
-            </div>
+                  <span className="text-[12px] text-[#7D7D8A] truncate">
+                    {EQUIPMENT_LABELS[ex.equipment]}
+                  </span>
+                </div>
 
-            <ChevronRight className="w-4 h-4 text-[#646470] shrink-0" />
-          </button>
-        ))}
+                <h3 className="text-xs font-bold text-white truncate">{ex.name}</h3>
+                <p className="text-[13px] text-[#9A9AA6] truncate mt-0.5">
+                  {ex.viSubtitle}
+                </p>
+
+                <div className="flex flex-wrap gap-1 mt-1.5">
+                  {ex.primaryMuscles.map((m) => (
+                    <span
+                      key={m}
+                      className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-white/[0.06] text-[#E5E5EC]"
+                    >
+                      {MUSCLE_LABELS[m]}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <ChevronRight className="w-4 h-4 text-[#646470] shrink-0" />
+            </button>
+          );
+        })}
 
         {filtered.length === 0 && (
           <div className="card-surface rounded-3xl p-8 text-center space-y-2">

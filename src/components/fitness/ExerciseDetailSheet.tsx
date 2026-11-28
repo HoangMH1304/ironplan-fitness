@@ -9,6 +9,7 @@ import {
   getExerciseById,
 } from '../../data/exercises';
 import { MuscleMap } from './MuscleMap';
+import { ExerciseMediaPreview } from './ExerciseMediaPreview';
 
 interface ExerciseDetailSheetProps {
   exercise: Exercise | null;
@@ -90,6 +91,12 @@ export function ExerciseDetailSheet({
 
             {/* Scrollable Body */}
             <div className="flex-1 overflow-y-auto no-scrollbar px-5 py-4 space-y-5 pb-safe">
+              {/* 2-Phase Real Photo Demo + YouTube Video Shortcut */}
+              <ExerciseMediaPreview
+                exerciseId={exercise.id}
+                exerciseName={exercise.name}
+              />
+
               {/* Muscle Map Card */}
               <div className="rounded-2xl bg-[#0D0D11] border border-white/[0.07] p-4">
                 <MuscleMap
