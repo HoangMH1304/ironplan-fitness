@@ -236,8 +236,12 @@ export function ProgressView() {
     };
 
     await db.bodyWeights.put(entry);
+    useAppStore.getState().setUserBodyWeightKg(entry.weightKg);
     if (user) {
-      void pushBodyWeightToCloud(user.uid, entry).catch(() => {});
+      void Promise.all([
+        pushBodyWeightToCloud(user.uid, entry),
+        pushPreferencesToCloud(user.uid),
+      ]).catch(() => {});
     }
     setNewWeightInput('');
     bumpDataRevision();

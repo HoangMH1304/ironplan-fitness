@@ -20,6 +20,8 @@ import { TRAINING_GOALS } from '../constants/presets';
 import { usePlans } from '../hooks/usePlans';
 import { DEFAULT_PLANS } from '../data/plans';
 import { MUSCLE_LABELS, getExerciseById } from '../data/exercises';
+import { getExerciseThumbnailUrl } from '../data/exerciseMedia';
+import { EXPERIENCE_LABELS, getComputedCoaching } from '../data/exerciseGuides';
 import { getThisWeekSessions } from '../utils/workoutStats';
 import { MuscleMap } from '../components/fitness/MuscleMap';
 import { ExerciseDetailSheet } from '../components/fitness/ExerciseDetailSheet';
@@ -41,6 +43,9 @@ export function TodayView() {
   const nextDayIndex = useAppStore((s) => s.nextDayIndex);
   const setNextDayIndex = useAppStore((s) => s.setNextDayIndex);
   const setActiveTab = useAppStore((s) => s.setActiveTab);
+  const userBodyWeightKg = useAppStore((s) => s.userBodyWeightKg);
+  const experienceLevel = useAppStore((s) => s.experienceLevel);
+  const weightUnit = useAppStore((s) => s.weightUnit);
 
   const startWorkout = useWorkoutStore((s) => s.startWorkout);
   const activeWorkout = useWorkoutStore((s) => s.activeWorkout);
@@ -400,16 +405,26 @@ export function TodayView() {
           </div>
         </div>
 
-        {/* Exercise Stack */}
+        {/* Exercise Stack with Thumbnails & Tailored Weight Hints */}
         <div className="mt-4 pt-3.5 border-t border-white/[0.08] space-y-2">
-          <div className="flex items-center justify-between text-[12px] uppercase tracking-wider text-[#7D7D8A] px-0.5">
-            <span>Danh sách bài tập (bấm xem kỹ thuật / đổi bài)</span>
-            <span>Set × Reps</span>
+          <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-[#7D7D8A] px-0.5">
+            <span>Bấm bài xem hình, setup &amp; ví dụ</span>
+            <span className="tabular-nums">
+              {userBodyWeightKg}kg • {EXPERIENCE_LABELS[experienceLevel].label}
+            </span>
           </div>
 
           {currentDay.exercises.map((planned, idx) => {
             const ex = getExerciseById(planned.exerciseId);
             if (!ex) return null;
+            const thumb = getExerciseThumbnailUrl(ex.id);
+            const { weight } = getComputedCoaching(
+              ex,
+              userBodyWeightKg,
+              experienceLevel,
+              trainingGoal,
+              weightUnit
+            );
             return (
               <button
                 key={`${planned.exerciseId}-${idx}`}
@@ -418,24 +433,48 @@ export function TodayView() {
                   setSelectedExercise(ex);
                   setSwapTargetIndex(quickOverride === 'plan' ? idx : null);
                 }}
-                className="w-full flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.05] text-left active:scale-[0.99] transition-all"
+                className="w-full flex items-center justify-between gap-2.5 p-2 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.06] text-left active:scale-[0.99] transition-all"
               >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="w-6 h-6 rounded-lg bg-white/[0.07] text-[13px] font-bold text-[#9A9AA6] flex items-center justify-center shrink-0 tabular-nums">
-                    {idx + 1}
-                  </span>
-                  <div className="min-w-0">
+                <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                  {thumb ? (
+                    <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-[#0D0D11] border border-white/[0.08] shrink-0">
+                      <img
+                        src={thumb}
+                        alt={ex.name}
+                        loading="lazy"
+                        className="w-full h-full object-cover"
+                      />
+                      <span className="absolute top-0.5 left-0.5 w-4 h-4 rounded bg-black/75 text-[10px] font-extrabold text-white flex items-center justify-center tabular-nums">
+                        {idx + 1}
+                      </span>
+                    </div>
+                  ) : (
+                    <span className="w-8 h-8 rounded-lg bg-white/[0.07] text-[13px] font-bold text-[#9A9AA6] flex items-center justify-center shrink-0 tabular-nums">
+                      {idx + 1}
+                    </span>
+                  )}
+
+                  <div className="min-w-0 flex-1">
                     <p className="text-xs font-bold text-[#F5F5F7] truncate">
                       {ex.name}
                     </p>
                     <p className="text-[12px] text-[#8E8E9B] truncate">
                       {ex.viSubtitle}
                     </p>
+                    <span
+                      className="inline-block mt-1 px-1.5 py-0.5 rounded-md text-[11px] font-bold tabular-nums max-w-full truncate"
+                      style={{
+                        backgroundColor: 'var(--accent-soft)',
+                        color: 'var(--accent)',
+                      }}
+                    >
+                      {weight.shortBadge}
+                    </span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 shrink-0">
-                  <span className="text-[13px] font-bold text-[#E5E5EC] tabular-nums">
+                <div className="flex flex-col items-end gap-1 shrink-0">
+                  <span className="text-[12px] font-bold text-[#E5E5EC] tabular-nums whitespace-nowrap">
                     {planned.targetSets} × {planned.repRange}
                   </span>
                   {quickOverride === 'plan' ? (

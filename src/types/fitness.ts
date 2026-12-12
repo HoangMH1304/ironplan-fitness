@@ -6,6 +6,8 @@ export type AccentTheme = 'lime' | 'orange' | 'blue';
 
 export type WeightUnit = 'kg' | 'lbs';
 
+export type ExperienceLevel = 'beginner' | 'intermediate' | 'advanced';
+
 export type AppTab = 'today' | 'plan' | 'library' | 'progress';
 
 export type MuscleGroup =

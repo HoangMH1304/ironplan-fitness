@@ -7,6 +7,8 @@ import {
   MUSCLE_LABELS,
 } from '../data/exercises';
 import { getExerciseThumbnailUrl } from '../data/exerciseMedia';
+import { getComputedCoaching } from '../data/exerciseGuides';
+import { useAppStore } from '../store/useAppStore';
 import { ExerciseDetailSheet } from '../components/fitness/ExerciseDetailSheet';
 import type { Exercise, MuscleGroup, WorkoutMode } from '../types/fitness';
 
@@ -25,6 +27,11 @@ const MUSCLE_FILTERS: { id: MuscleGroup | 'all'; label: string }[] = [
 ];
 
 export function LibraryView() {
+  const userBodyWeightKg = useAppStore((s) => s.userBodyWeightKg);
+  const experienceLevel = useAppStore((s) => s.experienceLevel);
+  const trainingGoal = useAppStore((s) => s.trainingGoal);
+  const weightUnit = useAppStore((s) => s.weightUnit);
+
   const [query, setQuery] = useState('');
   const [modeFilter, setModeFilter] = useState<WorkoutMode | 'all'>('all');
   const [muscleFilter, setMuscleFilter] = useState<MuscleGroup | 'all'>('all');
@@ -139,6 +146,13 @@ export function LibraryView() {
       <div className="space-y-2">
         {filtered.map((ex) => {
           const thumb = getExerciseThumbnailUrl(ex.id);
+          const { weight } = getComputedCoaching(
+            ex,
+            userBodyWeightKg,
+            experienceLevel,
+            trainingGoal,
+            weightUnit
+          );
           return (
             <button
               key={ex.id}
@@ -178,7 +192,16 @@ export function LibraryView() {
                   {ex.viSubtitle}
                 </p>
 
-                <div className="flex flex-wrap gap-1 mt-1.5">
+                <div className="flex flex-wrap items-center gap-1 mt-1.5">
+                  <span
+                    className="px-2 py-0.5 rounded-full text-[11px] font-bold tabular-nums"
+                    style={{
+                      backgroundColor: 'var(--accent-soft)',
+                      color: 'var(--accent)',
+                    }}
+                  >
+                    {weight.shortBadge}
+                  </span>
                   {ex.primaryMuscles.map((m) => (
                     <span
                       key={m}

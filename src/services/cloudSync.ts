@@ -12,6 +12,7 @@ import { db, type BodyWeightEntry } from '../db/database';
 import { useAppStore } from '../store/useAppStore';
 import type {
   AccentTheme,
+  ExperienceLevel,
   TrainingGoal,
   WeightUnit,
   WorkoutPlan,
@@ -26,6 +27,8 @@ interface CloudPreferences {
   defaultRestSeconds: number;
   activePlanId: string;
   nextDayIndex: number;
+  userBodyWeightKg?: number;
+  experienceLevel?: ExperienceLevel;
   updatedAt: number;
 }
 
@@ -44,6 +47,8 @@ export async function pushPreferencesToCloud(uid: string): Promise<void> {
     defaultRestSeconds: s.defaultRestSeconds,
     activePlanId: s.activePlanId,
     nextDayIndex: s.nextDayIndex,
+    userBodyWeightKg: s.userBodyWeightKg,
+    experienceLevel: s.experienceLevel,
     updatedAt: Date.now(),
   };
   await setDoc(doc(firestore, 'users', uid, 'meta', 'preferences'), payload, {
@@ -134,6 +139,12 @@ export async function syncAllWithCloud(uid: string): Promise<{
     if (remotePref.weightUnit) store.setWeightUnit(remotePref.weightUnit);
     if (typeof remotePref.defaultRestSeconds === 'number') {
       store.setDefaultRestSeconds(remotePref.defaultRestSeconds);
+    }
+    if (typeof remotePref.userBodyWeightKg === 'number') {
+      store.setUserBodyWeightKg(remotePref.userBodyWeightKg);
+    }
+    if (remotePref.experienceLevel) {
+      store.setExperienceLevel(remotePref.experienceLevel);
     }
     if (remotePref.activePlanId) {
       useAppStore.setState({

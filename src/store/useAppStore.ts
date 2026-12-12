@@ -3,6 +3,7 @@ import { persist } from 'zustand/middleware';
 import type {
   AccentTheme,
   AppTab,
+  ExperienceLevel,
   TrainingGoal,
   WeightUnit,
   WorkoutMode,
@@ -18,6 +19,8 @@ interface AppState {
   defaultRestSeconds: number;
   activePlanId: string;
   nextDayIndex: number;
+  userBodyWeightKg: number;
+  experienceLevel: ExperienceLevel;
 
   setActiveTab: (tab: AppTab) => void;
   setAccentTheme: (theme: AccentTheme) => void;
@@ -28,6 +31,8 @@ interface AppState {
   setDefaultRestSeconds: (sec: number) => void;
   setActivePlan: (planId: string) => void;
   setNextDayIndex: (index: number) => void;
+  setUserBodyWeightKg: (kg: number) => void;
+  setExperienceLevel: (level: ExperienceLevel) => void;
 }
 
 export const useAppStore = create<AppState>()(
@@ -42,6 +47,8 @@ export const useAppStore = create<AppState>()(
       defaultRestSeconds: 90,
       activePlanId: 'ppl-flexible',
       nextDayIndex: 0,
+      userBodyWeightKg: 70,
+      experienceLevel: 'beginner',
 
       setActiveTab: (activeTab) => set({ activeTab }),
       setAccentTheme: (accentTheme) => set({ accentTheme }),
@@ -52,6 +59,9 @@ export const useAppStore = create<AppState>()(
       setDefaultRestSeconds: (defaultRestSeconds) => set({ defaultRestSeconds }),
       setActivePlan: (activePlanId) => set({ activePlanId, nextDayIndex: 0 }),
       setNextDayIndex: (nextDayIndex) => set({ nextDayIndex }),
+      setUserBodyWeightKg: (userBodyWeightKg) =>
+        set({ userBodyWeightKg: Math.max(40, Math.min(160, Math.round(userBodyWeightKg))) }),
+      setExperienceLevel: (experienceLevel) => set({ experienceLevel }),
     }),
     {
       name: 'ironplan-preferences-v1',

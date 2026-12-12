@@ -4,9 +4,12 @@ import {
   ChevronDown,
   Clock,
   Info,
+  Lightbulb,
   Minus,
   Plus,
   RefreshCw,
+  Scale,
+  SlidersHorizontal,
   Timer,
   Trash2,
   XCircle,
@@ -14,6 +17,8 @@ import {
 import { useWorkoutStore, type ActiveSetLog } from '../store/useWorkoutStore';
 import { useAppStore } from '../store/useAppStore';
 import { getExerciseById } from '../data/exercises';
+import { getExerciseThumbnailUrl } from '../data/exerciseMedia';
+import { getComputedCoaching } from '../data/exerciseGuides';
 import { calculateSessionVolume, formatDuration } from '../utils/workoutStats';
 import { RestTimerBar } from '../components/workout/RestTimerBar';
 import { ExerciseDetailSheet } from '../components/fitness/ExerciseDetailSheet';
@@ -38,6 +43,9 @@ export function ActiveWorkoutView() {
   const cancelWorkout = useWorkoutStore((s) => s.cancelWorkout);
 
   const weightUnit = useAppStore((s) => s.weightUnit);
+  const userBodyWeightKg = useAppStore((s) => s.userBodyWeightKg);
+  const experienceLevel = useAppStore((s) => s.experienceLevel);
+  const trainingGoal = useAppStore((s) => s.trainingGoal);
 
   const [elapsedSec, setElapsedSec] = useState(0);
   const [detailExercise, setDetailExercise] = useState<Exercise | null>(null);
@@ -181,6 +189,26 @@ export function ActiveWorkoutView() {
           if (!ex) return null;
           const isDuration = Boolean(ex.isCardioDuration);
           const isBodyweight = ex.equipment === 'bodyweight' && !isDuration;
+          const thumb = getExerciseThumbnailUrl(ex.id);
+          const coaching = getComputedCoaching(
+            ex,
+            userBodyWeightKg,
+            experienceLevel,
+            trainingGoal,
+            weightUnit
+          );
+          const hasAllZeroWeight =
+            !isDuration &&
+            !isBodyweight &&
+            item.sets.every((s) => s.weight === 0);
+
+          const applySuggestedWeightToSets = (suggestedKg: number) => {
+            for (const s of item.sets) {
+              if (!s.completed && s.type !== 'warmup') {
+                updateSet(item.id, s.id, { weight: suggestedKg });
+              }
+            }
+          };
 
           const cycleRest = () => {
             const pos = REST_OPTIONS.indexOf(item.restSeconds);
@@ -193,7 +221,7 @@ export function ActiveWorkoutView() {
               key={item.id}
               className="card-surface rounded-3xl p-3.5 space-y-3"
             >
-              {/* Exercise Header */}
+              {/* Exercise Header with Photo Thumbnail */}
               <div className="flex items-start justify-between gap-2">
                 <button
                   type="button"
@@ -201,22 +229,34 @@ export function ActiveWorkoutView() {
                     setDetailExercise(ex);
                     setSwapInstanceId(item.id);
                   }}
-                  className="text-left min-w-0 flex-1"
+                  className="flex items-center gap-2.5 text-left min-w-0 flex-1"
                 >
-                  <div className="flex items-center gap-1.5">
-                    <span
-                      className="text-[13px] font-extrabold tabular-nums"
-                      style={{ color: 'var(--accent)' }}
-                    >
-                      #{exIdx + 1}
-                    </span>
-                    <h3 className="text-sm font-extrabold text-white truncate">
-                      {ex.name}
-                    </h3>
+                  {thumb && (
+                    <div className="w-11 h-11 rounded-xl overflow-hidden bg-[#0D0D11] border border-white/10 shrink-0">
+                      <img
+                        src={thumb}
+                        alt={ex.name}
+                        loading="lazy"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5">
+                      <span
+                        className="text-[12px] font-extrabold tabular-nums"
+                        style={{ color: 'var(--accent)' }}
+                      >
+                        #{exIdx + 1}
+                      </span>
+                      <h3 className="text-sm font-extrabold text-white truncate">
+                        {ex.name}
+                      </h3>
+                    </div>
+                    <p className="text-[12px] text-[#9A9AA6] truncate mt-0.5">
+                      {ex.viSubtitle} • {item.repRange}
+                    </p>
                   </div>
-                  <p className="text-[13px] text-[#9A9AA6] truncate mt-0.5">
-                    {ex.viSubtitle} • Mục tiêu {item.repRange}
-                  </p>
                 </button>
 
                 <div className="flex items-center gap-1 shrink-0">
@@ -235,7 +275,7 @@ export function ActiveWorkoutView() {
                       setDetailExercise(ex);
                       setSwapInstanceId(item.id);
                     }}
-                    aria-label="Xem kỹ thuật & Đổi bài"
+                    aria-label="Xem hướng dẫn, setup & đổi bài"
                     className="p-1.5 rounded-xl bg-white/[0.06] text-[#9A9AA6] active:scale-95"
                   >
                     {ex.alternatives.length > 0 ? (
@@ -254,6 +294,61 @@ export function ActiveWorkoutView() {
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
                   )}
+                </div>
+              </div>
+
+              {/* Practical Setup & Weight Recommendation Strip */}
+              <div className="rounded-2xl bg-[#101016] border border-white/[0.07] p-2.5 space-y-1.5">
+                <div className="flex items-start gap-1.5 text-[12px] text-[#D1D1DA]">
+                  <SlidersHorizontal
+                    className="w-3.5 h-3.5 shrink-0 mt-0.5"
+                    style={{ color: 'var(--accent)' }}
+                  />
+                  <p className="line-clamp-2 leading-snug">
+                    <strong className="text-white">Setup:</strong>{' '}
+                    {coaching.guide.equipmentSetup}
+                  </p>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 pt-1 border-t border-white/[0.06]">
+                  <span className="text-[12px] font-semibold text-[#9A9AA6] flex items-center gap-1 min-w-0 truncate">
+                    <Scale className="w-3 h-3 shrink-0" style={{ color: 'var(--accent)' }} />
+                    <span className="truncate">
+                      Gợi ý: <strong className="text-white">{coaching.weight.shortBadge}</strong>
+                    </span>
+                  </span>
+
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {hasAllZeroWeight && coaching.weight.suggestedNumericWeight && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          applySuggestedWeightToSets(
+                            coaching.weight.suggestedNumericWeight!
+                          )
+                        }
+                        className="px-2 py-1 rounded-lg text-[11px] font-extrabold active:scale-95"
+                        style={{
+                          backgroundColor: 'var(--accent)',
+                          color: 'var(--accent-foreground)',
+                        }}
+                      >
+                        Điền {coaching.weight.suggestedNumericWeight}
+                        {weightUnit}
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDetailExercise(ex);
+                        setSwapInstanceId(item.id);
+                      }}
+                      className="px-2 py-1 rounded-lg bg-white/[0.07] text-[11px] font-bold text-[#E5E5EC] flex items-center gap-1 active:scale-95"
+                    >
+                      <Lightbulb className="w-3 h-3" style={{ color: 'var(--accent)' }} />
+                      Tips &amp; Hình
+                    </button>
+                  </div>
                 </div>
               </div>
 
@@ -493,7 +588,7 @@ export function ActiveWorkoutView() {
       {/* Floating Auto Rest Timer */}
       <RestTimerBar />
 
-      {/* Exercise Detail + Mid-Workout Swap */}
+      {/* Exercise Detail + Mid-Workout Swap & Weight Auto-Fill */}
       <ExerciseDetailSheet
         exercise={detailExercise}
         onClose={() => {
@@ -504,6 +599,21 @@ export function ActiveWorkoutView() {
         onSwapWith={
           swapInstanceId
             ? (newId) => void swapExerciseInWorkout(swapInstanceId, newId)
+            : undefined
+        }
+        onApplySuggestedWeight={
+          swapInstanceId
+            ? (suggestedKg) => {
+                const targetEx = workout.exercises.find(
+                  (e) => e.id === swapInstanceId
+                );
+                if (!targetEx) return;
+                for (const s of targetEx.sets) {
+                  if (!s.completed && s.type !== 'warmup') {
+                    updateSet(swapInstanceId, s.id, { weight: suggestedKg });
+                  }
+                }
+              }
             : undefined
         }
       />
