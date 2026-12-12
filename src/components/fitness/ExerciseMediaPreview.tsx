@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Columns2,
   ExternalLink,
@@ -21,8 +21,12 @@ export function ExerciseMediaPreview({
   exerciseId,
   exerciseName,
 }: ExerciseMediaPreviewProps) {
-  const urls = getExerciseImageUrls(exerciseId);
-  const youtubeUrl = getYouTubeTutorialUrl(exerciseName);
+  const urls = useMemo(() => getExerciseImageUrls(exerciseId), [exerciseId]);
+  const hasUrls = Boolean(urls);
+  const youtubeUrl = useMemo(
+    () => getYouTubeTutorialUrl(exerciseName),
+    [exerciseName]
+  );
 
   const [viewMode, setViewMode] = useState<'animate' | 'compare'>('animate');
   const [frame, setFrame] = useState<0 | 1>(0);
@@ -38,14 +42,26 @@ export function ExerciseMediaPreview({
     setFailed(false);
   }, [exerciseId]);
 
-  // Smooth 2-phase animation (Start <-> Peak contraction) every 1.25s
+  // Smooth 2-phase animation (Start <-> Peak contraction) every 1.15s
+  // Depends ONLY on primitives so parent timer re-renders never reset the interval!
   useEffect(() => {
-    if (viewMode !== 'animate' || !playing || !urls || failed) return;
+    if (viewMode !== 'animate' || !playing || !hasUrls || failed) return;
     const id = window.setInterval(() => {
       setFrame((prev) => (prev === 0 ? 1 : 0));
-    }, 1250);
+    }, 1150);
     return () => window.clearInterval(id);
-  }, [viewMode, playing, urls, failed]);
+  }, [viewMode, playing, hasUrls, failed, exerciseId]);
+
+  const togglePlay = () => {
+    setPlaying((prev) => {
+      const next = !prev;
+      if (next) {
+        // Immediate visual response when tapping Play
+        setFrame((f) => (f === 0 ? 1 : 0));
+      }
+      return next;
+    });
+  };
 
   return (
     <div className="space-y-2.5">
@@ -79,7 +95,10 @@ export function ExerciseMediaPreview({
             <div className="flex justify-end">
               <button
                 type="button"
-                onClick={() => setViewMode('animate')}
+                onClick={() => {
+                  setViewMode('animate');
+                  setPlaying(true);
+                }}
                 className="px-2.5 py-1 rounded-xl bg-white/[0.07] border border-white/10 text-[12px] font-bold text-[#D1D1DA] flex items-center gap-1.5 active:scale-95"
               >
                 <Play className="w-3 h-3 fill-current" style={{ color: 'var(--accent)' }} />
@@ -161,7 +180,7 @@ export function ExerciseMediaPreview({
 
               <button
                 type="button"
-                onClick={() => setPlaying((p) => !p)}
+                onClick={togglePlay}
                 aria-label={playing ? 'Tạm dừng chuyển động' : 'Chạy chuyển động'}
                 className="w-8 h-8 rounded-xl bg-black/70 backdrop-blur-md border border-white/15 flex items-center justify-center text-white active:scale-90 transition-transform"
               >
